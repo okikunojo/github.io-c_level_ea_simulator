@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap');
+  
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --gold: #B8960C;
+    --gold-light: #F5E6A3;
+    --gold-dim: #7A6208;
+    --ink: #1A1814;
+    --ink-mid: #3D3A30;
+    --ink-light: #6B6655;
+    --paper: #FAF8F2;
+    --surface: #F2EFE4;
+    --border: rgba(26,24,20,0.12);
+    --border-strong: rgba(26,24,20,0.25);
+    --red: #C0392B;
+    --green: #1A6B3C;
+    --blue: #1A4B8B;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--ink);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 14px 16px;
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.8); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* PAGES */
+  .page { display: none; padding: 32px 28px; max-width: 860px; margin: 0 auto; }
+  .page.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HEADER SECTION */
+  .hero {
+    background: var(--ink);
+    color: white;
+    padding: 40px 28px 36px;
+    border-bottom: 3px solid var(--gold);
+    margin: -32px -28px 32px;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat-val { font-size: 22px; font-weight: 300; color: var(--gold); letter-spacing: -0.5px; }
+  .hero-stat-lbl { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 2px; }
+  .divider { width: 1px; background: rgba(255,255,255,0.12); }
+
+  /* SECTION TITLES */
+  .sec-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--border-strong);
+  }
+
+  /* CEO MEMO BOX */
+  .memo {
+    background: var(--ink);
+    border-left: 4px solid var(--gold);
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    border-radius: 0 6px 6px 0;
+  }
+  .memo-from {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .memo-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.75;
+    font-style: italic;
+  }
+  .memo-sig { margin-top: 14px; color: rgba(255,255,255,0.5); font-size: 12px; }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card-title { font-weight: 500; font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card-body { font-size: 13px; color: var(--ink-light); line-height: 1.7; }
+
+  /* PHASE CARDS */
+  .phase-grid { display: flex; flex-direction: column; gap: 16px; }
+  .phase-card {
+    background: white;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .phase-header {
+    background: var(--ink);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .phase-num {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .phase-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: white;
+    margin-top: 2px;
+  }
+  .phase-badge {
+    background: rgba(184,150,12,0.2);
+    border: 0.5px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .phase-body { padding: 18px 20px; }
+  .phase-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .phase-col-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .bullet-list { list-style: none; }
+  .bullet-list li {
+    font-size: 13px;
+    color: var(--ink-mid);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .bullet-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+  }
+
+  /* KPI TABLE */
+  .kpi-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .kpi-table th {
+    background: var(--ink);
+    color: var(--gold);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .kpi-table th:first-child { border-radius: 6px 0 0 0; }
+  .kpi-table th:last-child { border-radius: 0 6px 0 0; }
+  .kpi-table td {
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--ink-mid);
+    vertical-align: top;
+  }
+  .kpi-table tr:last-child td { border-bottom: none; }
+  .kpi-table tr:nth-child(even) td { background: var(--surface); }
+  .kpi-table td:first-child { font-weight: 500; color: var(--ink); }
+
+  /* GRADING */
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .grade-card {
+    border-radius: 8px;
+    padding: 16px 14px;
+    text-align: center;
+    border: 0.5px solid;
+  }
+  .grade-card.a { background: #EBF7EF; border-color: #1A6B3C; }
+  .grade-card.b { background: #EBF0F9; border-color: #1A4B8B; }
+  .grade-card.c { background: #FEF7E0; border-color: #B8960C; }
+  .grade-card.d { background: #FDECEA; border-color: #C0392B; }
+  .grade-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .grade-card.a .grade-letter { color: #1A6B3C; }
+  .grade-card.b .grade-letter { color: #1A4B8B; }
+  .grade-card.c .grade-letter { color: #B8960C; }
+  .grade-card.d .grade-letter { color: #C0392B; }
+  .grade-range { font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+  .grade-desc { font-size: 11px; color: var(--ink-light); }
+
+  /* SCENARIO */
+  .scenario-block {
+    background: var(--surface);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .scenario-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .scenario-title { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 10px; }
+  .scenario-body { font-size: 13px; color: var(--ink-mid); line-height: 1.75; }
+
+  .action-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--ink-mid);
+    margin: 4px 4px 4px 0;
+  }
+  .action-tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* TOOLS */
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .tool-card {
+    background: white;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .tool-icon { font-size: 20px; margin-bottom: 8px; }
+  .tool-name { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+  .tool-skills { font-size: 12px; color: var(--ink-light); }
+  .tool-pill {
+    display: inline-block;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 11px;
+    margin: 3px 2px 0 0;
+    color: var(--ink-mid);
+  }
+
+  /* SCHEDULE */
+  .sched-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    margin-bottom: 1px;
+  }
+  .sched-time {
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 12px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sched-task {
+    background: white;
+    border: 0.5px solid var(--border);
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--ink-mid);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sched-pill {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pill-core { background: #EBF0F9; color: var(--blue); }
+  .pill-sim { background: rgba(184,150,12,0.15); color: var(--gold-dim); }
+  .pill-review { background: #EBF7EF; color: var(--green); }
+
+  /* PORTFOLIO */
+  .portfolio-item {
+    background: white;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .portfolio-num {
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 500;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .portfolio-content-title { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+  .portfolio-content-desc { font-size: 13px; color: var(--ink-light); }
+  .portfolio-tag {
+    display: inline-block;
+    background: var(--surface);
+    border: 0.5px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 11px;
+    margin: 6px 3px 0 0;
+    color: var(--ink-mid);
+  }
+
+  /* PROGRESS BAR */
+  .prog-row { margin-bottom: 14px; }
+  .prog-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .prog-label span:first-child { color: var(--ink-mid); font-weight: 500; }
+  .prog-label span:last-child { color: var(--ink-light); }
+  .prog-track { background: var(--surface); border-radius: 2px; height: 4px; }
+  .prog-fill { background: var(--gold); border-radius: 2px; height: 100%; transition: width 0.5s ease; }
+
+  .tip-box {
+    background: rgba(184,150,12,0.08);
+    border: 0.5px solid rgba(184,150,12,0.4);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+  .tip-box strong { color: var(--gold-dim); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-tab active" onclick="showPage('overview')">Overview</div>
+  <div class="nav-tab" onclick="showPage('scenario')">Scenario</div>
+  <div class="nav-tab" onclick="showPage('curriculum')">Curriculum</div>
+  <div class="nav-tab" onclick="showPage('kpi')">KPIs</div>
+  <div class="nav-tab" onclick="showPage('schedule')">Schedule</div>
+  <div class="nav-tab" onclick="showPage('tools')">Tools</div>
+  <div class="nav-tab" onclick="showPage('portfolio')">Portfolio</div>
+</nav>
+
+<!-- PAGE: OVERVIEW -->
+<div class="page active" id="page-overview">
+  <div class="hero">
+    <div class="hero-label">C-Level Executive Assistant · Training Program</div>
+    <div class="hero-title">Operation: Corner Office</div>
+    <div class="hero-sub">A rigorous 8-week simulation designed to build the judgment, speed, and strategic instincts of a world-class EA. You will be put under pressure. That is the point.</div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">8 wks</div>
+        <div class="hero-stat-lbl">Duration</div>
+      </div>
+      <div class="divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3 hrs</div>
+        <div class="hero-stat-lbl">Daily Training</div>
+      </div>
+      <div class="divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">5 skills</div>
+        <div class="hero-stat-lbl">Core Competencies</div>
+      </div>
+      <div class="divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">10 items</div>
+        <div class="hero-stat-lbl">Portfolio Outputs</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="memo">
+    <div class="memo-from">CEO Directive — Day 1 Briefing</div>
+    <div class="memo-body">"I don't need someone who waits to be told what to do. I need someone who sees a gap before I do, fills it before I ask, and communicates with the precision of a lawyer and the speed of a trader. You have 8 weeks to prove you are that person. I will play the CEO. Claude will be the simulation engine. Every task is graded. Every deadline is real."</div>
+    <div class="memo-sig">— Your CEO, Day 1, 07:42 AM</div>
+  </div>
+
+  <div class="sec-label">What You'll Master</div>
+  <div class="sec-title">Core Competencies</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;">
+    <div class="card">
+      <div class="card-title">🎯 Prioritization</div>
+      <div class="card-body">Triage urgent vs. important. Apply the Eisenhower Matrix. Make high-stakes decisions in under 60 seconds.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 Calendar Management</div>
+      <div class="card-body">Protect CEO time. Resolve conflicts strategically. Schedule across 6 time zones without losing a beat.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">✉️ Email Drafting</div>
+      <div class="card-body">Write for C-suite voice. Draft board-level memos, investor updates, and zero-fluff internal comms.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔍 Research</div>
+      <div class="card-body">Produce executive briefs in 30 minutes. Synthesize data. Surface insights — not just facts.</div>
+    </div>
+    <div class="card" style="grid-column:1/-1;">
+      <div class="card-title">🛠️ Tools Mastery</div>
+      <div class="card-body">Google Workspace, ClickUp, Notion, Loom, Calendly, Slack — operated at expert level, not basic user level.</div>
+    </div>
+  </div>
+
+  <div class="sec-label">How Grading Works</div>
+  <div class="sec-title">Performance Grading</div>
+
+  <div class="grade-grid">
+    <div class="grade-card a">
+      <div class="grade-letter">A</div>
+      <div class="grade-range">90–100%</div>
+      <div class="grade-desc">Ready to support C-level executives</div>
+    </div>
+    <div class="grade-card b">
+      <div class="grade-letter">B</div>
+      <div class="grade-range">75–89%</div>
+      <div class="grade-desc">Strong — minor judgment gaps</div>
+    </div>
+    <div class="grade-card c">
+      <div class="grade-letter">C</div>
+      <div class="grade-range">60–74%</div>
+      <div class="grade-desc">Needs more simulation reps</div>
+    </div>
+    <div class="grade-card d">
+      <div class="grade-letter">D</div>
+      <div class="grade-range">&lt;60%</div>
+      <div class="grade-desc">Restart the module</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>The Rule of This Program:</strong> If you have to ask "should I do this?" — you already failed that moment. Train your instincts to move faster than your doubts.</div>
+</div>
+
+<!-- PAGE: SCENARIO -->
+<div class="page" id="page-scenario">
+  <div class="hero">
+    <div class="hero-label">Simulation Framework</div>
+    <div class="hero-title">The Scenario</div>
+    <div class="hero-sub">You are EA to the CEO of a 400-person B2B SaaS company. Series C. $30M ARR. IPO is 18 months away. Everything is urgent. Nothing is simple.</div>
+  </div>
+
+  <div class="sec-label">The Players</div>
+  <div class="sec-title">Your C-Suite</div>
+
+  <div class="card"><div class="card-title">👤 Marcus Chen — CEO</div><div class="card-body">Ex-McKinsey. 3 board meetings/month. Investor calls weekly. Speaks in bullet points. Reads every email in under 10 seconds or it doesn't get read. Hates surprises. Loves leverage. His time is worth $4,000/hour. Guard it.</div></div>
+  <div class="card"><div class="card-title">💼 Diana Reyes — CFO</div><div class="card-body">Precision-obsessed. Requests quarterly review prep. Frequently needs CEO time for urgent board deck revisions. You manage her calendar requests.</div></div>
+  <div class="card"><div class="card-title">🚀 Jordan Park — CTO</div><div class="card-body">Runs on Slack. Sends 3AM messages. Needs CEO alignment on product roadmap every sprint. Tends to overbook Marcus's calendar.</div></div>
+  <div class="card"><div class="card-title">📢 Alicia Stone — CMO</div><div class="card-body">Manages external comms. Frequently requests Marcus for press appearances. You are the gatekeeper on every media request.</div></div>
+
+  <div class="sec-label" style="margin-top:28px;">Daily Reality</div>
+  <div class="sec-title">Live Scenarios You'll Simulate</div>
+
+  <div class="scenario-block">
+    <div class="scenario-tag">Priority Crisis</div>
+    <div class="scenario-title">"The 8AM Collision"</div>
+    <div class="scenario-body">Board call at 9AM. Investor wants a 9:15 check-in. CFO needs a 9:30 prep session. CTO pushed a Slack message at 2AM about a production issue requiring CEO sign-off. Your inbox has 22 unread messages. You have 30 minutes. What do you do first?</div>
+    <div style="margin-top:12px;">
+      <span class="action-tag"><span class="action-tag-dot" style="background:#1A6B3C;"></span>Triage</span>
+      <span class="action-tag"><span class="action-tag-dot" style="background:#1A4B8B;"></span>Reschedule</span>
+      <span class="action-tag"><span class="action-tag-dot" style="background:#B8960C;"></span>Draft comms</span>
+      <span class="action-tag"><span class="action-tag-dot" style="background:#C0392B;"></span>Flag escalation</span>
+    </div>
+  </div>
+  <div class="scenario-block">
+    <div class="scenario-tag">Email Simulation</div>
+    <div class="scenario-title">"The $2M Investor Reply"</div>
+    <div class="scenario-body">A Series B investor sends an email to Marcus asking why ARR growth slowed last quarter. Marcus is on a flight. He texts you: "Handle it." Draft a holding response in his voice. It will be read by someone managing $50M of capital.</div>
+  </div>
+  <div class="scenario-block">
+    <div class="scenario-tag">Research Brief</div>
+    <div class="scenario-title">"The Competitor Intelligence Report"</div>
+    <div class="scenario-body">Marcus has a call with a potential strategic partner in 4 hours. He needs a 1-page brief on their company, leadership team, recent funding, product positioning, and 3 talking points he can use to open the call. He expects it in his inbox in 45 minutes.</div>
+  </div>
+</div>
+
+<!-- PAGE: CURRICULUM -->
+<div class="page" id="page-curriculum">
+  <div class="hero">
+    <div class="hero-label">8-Week Learning Path</div>
+    <div class="hero-title">The Curriculum</div>
+    <div class="hero-sub">Each phase builds on the last. You cannot rush a phase by completing it fast — you must earn the grade before unlocking the next level.</div>
+  </div>
+
+  <div class="phase-grid">
+
+    <div class="phase-card">
+      <div class="phase-header">
+        <div>
+          <div class="phase-num">Phase 01 · Week 1–2</div>
+          <div class="phase-name">Triage & Prioritization</div>
+        </div>
+        <div class="phase-badge">Foundational</div>
+      </div>
+      <div class="phase-body">
+        <div class="card-body" style="margin-bottom:12px;">Master the Eisenhower Matrix. Learn to categorize any task in under 10 seconds. Think like a triage nurse in a busy ER — fast, decisive, calm.</div>
+        <div class="phase-row">
+          <div>
+            <div class="phase-col-label">Daily Tasks</div>
+            <ul class="bullet-list">
+              <li>Sort 30-item inbox by priority</li>
+              <li>Identify the 1 urgent CEO action</li>
+              <li>Delegate or defer the rest</li>
+              <li>Simulate a calendar conflict</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase-col-label">Deliverables</div>
+            <ul class="bullet-list">
+              <li>Priority framework doc</li>
+              <li>Decision log (10 entries)</li>
+              <li>Graded triage simulation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-header">
+        <div>
+          <div class="phase-num">Phase 02 · Week 2–3</div>
+          <div class="phase-name">Calendar Management</div>
+        </div>
+        <div class="phase-badge">Core Skill</div>
+      </div>
+      <div class="phase-body">
+        <div class="card-body" style="margin-bottom:12px;">A CEO's calendar is his weapon. Your job is to load it with only what creates leverage. Think like an air traffic controller — no collision, no dead time, no last-minute chaos.</div>
+        <div class="phase-row">
+          <div>
+            <div class="phase-col-label">Daily Tasks</div>
+            <ul class="bullet-list">
+              <li>Build a weekly CEO schedule</li>
+              <li>Handle 3 scheduling conflicts</li>
+              <li>Multi-timezone coordination</li>
+              <li>Meeting prep docs</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase-col-label">Deliverables</div>
+            <ul class="bullet-list">
+              <li>Ideal Week template</li>
+              <li>Conflict resolution log</li>
+              <li>Graded scheduling sprint</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-header">
+        <div>
+          <div class="phase-num">Phase 03 · Week 3–4</div>
+          <div class="phase-name">Executive Email Drafting</div>
+        </div>
+        <div class="phase-badge">Communication</div>
+      </div>
+      <div class="phase-body">
+        <div class="card-body" style="margin-bottom:12px;">CEOs communicate in short bursts with high stakes. You write emails that sound exactly like your CEO. Precise, assertive, no filler. Every word earns its place.</div>
+        <div class="phase-row">
+          <div>
+            <div class="phase-col-label">Daily Tasks</div>
+            <ul class="bullet-list">
+              <li>Draft 3 emails/day in CEO voice</li>
+              <li>Respond to investor comms</li>
+              <li>Write internal announcements</li>
+              <li>Handle sensitive stakeholders</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase-col-label">Deliverables</div>
+            <ul class="bullet-list">
+              <li>Email swipe file (20 templates)</li>
+              <li>CEO voice style guide</li>
+              <li>Graded email drafts (10)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-header">
+        <div>
+          <div class="phase-num">Phase 04 · Week 5–6</div>
+          <div class="phase-name">Research & Briefings</div>
+        </div>
+        <div class="phase-badge">Strategic</div>
+      </div>
+      <div class="phase-body">
+        <div class="card-body" style="margin-bottom:12px;">Intelligence, not information. Your CEO doesn't need data dumps. He needs curated, actionable insight delivered in a format he can consume in 3 minutes.</div>
+        <div class="phase-row">
+          <div>
+            <div class="phase-col-label">Daily Tasks</div>
+            <ul class="bullet-list">
+              <li>Produce a 1-page brief in 45 min</li>
+              <li>Competitor landscape research</li>
+              <li>Pre-meeting dossier prep</li>
+              <li>News monitoring & digest</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase-col-label">Deliverables</div>
+            <ul class="bullet-list">
+              <li>5 executive briefs</li>
+              <li>Research SOP document</li>
+              <li>Graded brief speed test</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-header">
+        <div>
+          <div class="phase-num">Phase 05 · Week 6–7</div>
+          <div class="phase-name">Tools Mastery</div>
+        </div>
+        <div class="phase-badge">Operational</div>
+      </div>
+      <div class="phase-body">
+        <div class="card-body" style="margin-bottom:12px;">Tools are your instruments. You must be the most efficient user in the company. Not basic proficiency — advanced, keyboard-shortcut-level mastery.</div>
+        <div class="phase-row">
+          <div>
+            <div class="phase-col-label">Daily Tasks</div>
+            <ul class="bullet-list">
+              <li>Advanced Google Workspace flows</li>
+              <li>ClickUp project setup & SOPs</li>
+              <li>Slack workspace management</li>
+              <li>Notion dashboard creation</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase-col-label">Deliverables</div>
+            <ul class="bullet-list">
+              <li>EA tools SOP (5 tools)</li>
+              <li>ClickUp workspace built</li>
+              <li>Tools proficiency report</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-header">
+        <div>
+          <div class="phase-num">Phase 06 · Week 8</div>
+          <div class="phase-name">Full C-Suite Simulation</div>
+        </div>
+        <div class="phase-badge" style="border-color:#C0392B;color:#C0392B;background:rgba(192,57,43,0.12);">Final Exam</div>
+      </div>
+      <div class="phase-body">
+        <div class="card-body" style="margin-bottom:12px;">5 consecutive live simulations. All skills at once. Graded in real-time. This is your final exam. No do-overs. This is what separates candidates from professionals.</div>
+        <div class="phase-row">
+          <div>
+            <div class="phase-col-label">Simulation Days</div>
+            <ul class="bullet-list">
+              <li>Day 1: Crisis triage sprint</li>
+              <li>Day 2: Calendar + email day</li>
+              <li>Day 3: Research brief challenge</li>
+              <li>Day 4: Tools execution</li>
+              <li>Day 5: Full role simulation</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase-col-label">Final Outputs</div>
+            <ul class="bullet-list">
+              <li>Work portfolio (complete)</li>
+              <li>Final graded report</li>
+              <li>CEO readiness assessment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE: KPI -->
+<div class="page" id="page-kpi">
+  <div class="hero">
+    <div class="hero-label">Performance Metrics</div>
+    <div class="hero-title">KPIs & Grading</div>
+    <div class="hero-sub">You are graded on output quality, speed, judgment, and proactivity. Partial credit does not exist for a CEO's calendar conflict.</div>
+  </div>
+
+  <div class="sec-label">Key Performance Indicators</div>
+  <div class="sec-title">How You Are Measured</div>
+
+  <table class="kpi-table">
+    <thead>
+      <tr>
+        <th>KPI</th>
+        <th>Metric</th>
+        <th>Target</th>
+        <th>Weight</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Email Response Speed</td>
+        <td>Time to draft a CEO email from prompt</td>
+        <td>&lt; 8 minutes</td>
+        <td>15%</td>
+      </tr>
+      <tr>
+        <td>Email Quality Score</td>
+        <td>Tone, brevity, accuracy, voice match</td>
+        <td>90/100</td>
+        <td>20%</td>
+      </tr>
+      <tr>
+        <td>Calendar Conflict Resolution</td>
+        <td>Correct triage decision + zero CEO disruption</td>
+        <td>100% accuracy</td>
+        <td>20%</td>
+      </tr>
+      <tr>
+        <td>Brief Turnaround Time</td>
+        <td>Time to produce a 1-page executive brief</td>
+        <td>&lt; 45 minutes</td>
+        <td>15%</td>
+      </tr>
+      <tr>
+        <td>Prioritization Accuracy</td>
+        <td>% of tasks correctly classified in simulation</td>
+        <td>≥ 85%</td>
+        <td>15%</td>
+      </tr>
+      <tr>
+        <td>Proactivity Index</td>
+        <td>Actions taken without being asked per session</td>
+        <td>≥ 3/session</td>
+        <td>10%</td>
+      </tr>
+      <tr>
+        <td>Tools Execution Speed</td>
+        <td>Task completion in Google Workspace / ClickUp</td>
+        <td>Top 20% benchmark</td>
+        <td>5%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-label">Feedback Model</div>
+  <div class="sec-title">How You Receive Feedback</div>
+
+  <div class="card"><div class="card-title">⚡ Immediate (Real-time)</div><div class="card-body">After every simulation task, you receive a score and 2–3 sentence debrief from the "CEO." Harsh when earned. Precise always.</div></div>
+  <div class="card"><div class="card-title">📊 Weekly Review (Friday)</div><div class="card-body">Full performance report: what improved, what regressed, where your judgment failed, and what the CEO would have done differently. You will see your score trajectory.</div></div>
+  <div class="card"><div class="card-title">🏁 Phase Completion Gate</div><div class="card-body">You must score ≥ 75% on phase KPIs before advancing. Fail a gate → repeat that phase's final simulation. No skipping.</div></div>
+
+  <div class="sec-label" style="margin-top:24px;">Skill Progression</div>
+  <div class="sec-title">Where You Should Be</div>
+
+  <div class="prog-row">
+    <div class="prog-label"><span>Prioritization</span><span>Target: Week 2</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label"><span>Calendar Management</span><span>Target: Week 3</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:85%"></div></div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label"><span>Email Drafting</span><span>Target: Week 4</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:75%"></div></div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label"><span>Research & Briefs</span><span>Target: Week 6</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:65%"></div></div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-label"><span>Tools Mastery</span><span>Target: Week 7</span></div>
+    <div class="prog-track"><div class="prog-fill" style="width:55%"></div></div>
+  </div>
+</div>
+
+<!-- PAGE: SCHEDULE -->
+<div class="page" id="page-schedule">
+  <div class="hero">
+    <div class="hero-label">Daily Structure</div>
+    <div class="hero-title">3 Hours a Day. Every Day.</div>
+    <div class="hero-sub">Consistency is the skill. Your training block runs on a fixed daily rhythm — just like a real EA who shows up before the CEO does.</div>
+  </div>
+
+  <div class="sec-label">Daily Training Block</div>
+  <div class="sec-title">Recommended Schedule</div>
+
+  <div style="border-radius:8px;overflow:hidden;border:0.5px solid var(--border-strong);margin-bottom:24px;">
+    <div class="sched-row">
+      <div class="sched-time">30 min</div>
+      <div class="sched-task"><span class="sched-pill pill-core">Core Study</span> Skill module reading + concept deep-dive (Eisenhower, Inbox Zero, etc.)</div>
+    </div>
+    <div class="sched-row">
+      <div class="sched-time">60 min</div>
+      <div class="sched-task"><span class="sched-pill pill-sim">Live Sim</span> Timed scenario simulation — respond as an EA would in real conditions</div>
+    </div>
+    <div class="sched-row">
+      <div class="sched-time">30 min</div>
+      <div class="sched-task"><span class="sched-pill pill-core">Tools</span> Hands-on practice in Google Workspace, ClickUp, or Notion</div>
+    </div>
+    <div class="sched-row">
+      <div class="sched-time">30 min</div>
+      <div class="sched-task"><span class="sched-pill pill-sim">Email Lab</span> Draft, revise, and grade 2 CEO emails using the day's scenario</div>
+    </div>
+    <div class="sched-row">
+      <div class="sched-time">30 min</div>
+      <div class="sched-task"><span class="sched-pill pill-review">Review</span> Self-grade, log errors, update portfolio, note what you'd do differently</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Weekly Rhythm</div>
+  <div class="sec-title">5-Day Learning Week</div>
+
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:24px;">
+    <div class="card" style="text-align:center;padding:14px 10px;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px;">Mon</div>
+      <div style="font-weight:500;font-size:13px;margin-bottom:4px;">New skill</div>
+      <div style="font-size:12px;color:var(--ink-light);">Learn + first sim</div>
+    </div>
+    <div class="card" style="text-align:center;padding:14px 10px;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px;">Tue</div>
+      <div style="font-weight:500;font-size:13px;margin-bottom:4px;">Drill</div>
+      <div style="font-size:12px;color:var(--ink-light);">Speed reps</div>
+    </div>
+    <div class="card" style="text-align:center;padding:14px 10px;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px;">Wed</div>
+      <div style="font-weight:500;font-size:13px;margin-bottom:4px;">Pressure day</div>
+      <div style="font-size:12px;color:var(--ink-light);">Timed scenarios</div>
+    </div>
+    <div class="card" style="text-align:center;padding:14px 10px;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px;">Thu</div>
+      <div style="font-weight:500;font-size:13px;margin-bottom:4px;">Portfolio</div>
+      <div style="font-size:12px;color:var(--ink-light);">Build an artifact</div>
+    </div>
+    <div class="card" style="text-align:center;padding:14px 10px;">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px;">Fri</div>
+      <div style="font-weight:500;font-size:13px;margin-bottom:4px;">Review</div>
+      <div style="font-size:12px;color:var(--ink-light);">Grade + debrief</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Rule:</strong> Treat these 3 hours like a CEO treats his board prep — non-negotiable, pre-blocked, uninterruptible. If you skip a day, you've already failed the proactivity KPI.</div>
+</div>
+
+<!-- PAGE: TOOLS -->
+<div class="page" id="page-tools">
+  <div class="hero">
+    <div class="hero-label">Tool Stack</div>
+    <div class="hero-title">The EA's Instrument Panel</div>
+    <div class="hero-sub">These are not optional. Knowing them at a basic level is not enough. You will be tested on workflows, not menus.</div>
+  </div>
+
+  <div class="sec-label">Primary Tools</div>
+  <div class="sec-title">Master These First</div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-name">Google Workspace</div>
+      <div class="tool-skills">
+        <div class="tool-pill">Gmail filters + rules</div>
+        <div class="tool-pill">Calendar multi-zone</div>
+        <div class="tool-pill">Docs shared workflows</div>
+        <div class="tool-pill">Drive folder structure</div>
+        <div class="tool-pill">Sheets for tracking</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">ClickUp</div>
+      <div class="tool-skills">
+        <div class="tool-pill">CEO task board setup</div>
+        <div class="tool-pill">Priority flags</div>
+        <div class="tool-pill">Automations</div>
+        <div class="tool-pill">Recurring task SOPs</div>
+        <div class="tool-pill">Views (List/Board)</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Slack</div>
+      <div class="tool-skills">
+        <div class="tool-pill">Channel strategy</div>
+        <div class="tool-pill">CEO notification rules</div>
+        <div class="tool-pill">Reminders + workflows</div>
+        <div class="tool-pill">Cross-team escalation</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Notion</div>
+      <div class="tool-skills">
+        <div class="tool-pill">CEO command center</div>
+        <div class="tool-pill">Meeting brief templates</div>
+        <div class="tool-pill">SOPs wiki</div>
+        <div class="tool-pill">Research database</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Calendly / Cal.com</div>
+      <div class="tool-skills">
+        <div class="tool-pill">CEO booking rules</div>
+        <div class="tool-pill">Buffer time setup</div>
+        <div class="tool-pill">External meeting flows</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Loom / Zoom</div>
+      <div class="tool-skills">
+        <div class="tool-pill">Meeting record + share</div>
+        <div class="tool-pill">CEO brief videos</div>
+        <div class="tool-pill">Async update flows</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Tools Exam:</strong> In Phase 5, you will be given a live task (e.g., "Set up a ClickUp board for our Q4 board prep process") and graded on speed, structure quality, and whether the CEO would actually use it.</div>
+</div>
+
+<!-- PAGE: PORTFOLIO -->
+<div class="page" id="page-portfolio">
+  <div class="hero">
+    <div class="hero-label">Final Output</div>
+    <div class="hero-title">Your Work Portfolio</div>
+    <div class="hero-sub">At the end of 8 weeks, you produce a portfolio of 10 real work artifacts. These are evidence — not just of what you studied, but of what you can actually do.</div>
+  </div>
+
+  <div class="sec-label">10 Portfolio Artifacts</div>
+  <div class="sec-title">What You Will Produce</div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">01</div>
+    <div>
+      <div class="portfolio-content-title">CEO Priority Framework</div>
+      <div class="portfolio-content-desc">A personal Eisenhower Matrix adapted to your CEO's specific role, with 15+ real examples classified and annotated.</div>
+      <div><span class="portfolio-tag">Prioritization</span><span class="portfolio-tag">Phase 1</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">02</div>
+    <div>
+      <div class="portfolio-content-title">Ideal Week Template</div>
+      <div class="portfolio-content-desc">A fully designed CEO weekly calendar — time blocks, protected deep work, recurring meetings, travel buffers.</div>
+      <div><span class="portfolio-tag">Calendar Mgmt</span><span class="portfolio-tag">Phase 2</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">03</div>
+    <div>
+      <div class="portfolio-content-title">Calendar Conflict Resolution Log</div>
+      <div class="portfolio-content-desc">10 documented scenarios — each with the conflict, your decision, and a graded outcome.</div>
+      <div><span class="portfolio-tag">Calendar Mgmt</span><span class="portfolio-tag">Phase 2</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">04</div>
+    <div>
+      <div class="portfolio-content-title">Executive Email Swipe File</div>
+      <div class="portfolio-content-desc">20 graded email drafts across 5 scenarios — investor replies, board comms, team announcements, vendor negotiations.</div>
+      <div><span class="portfolio-tag">Email Drafting</span><span class="portfolio-tag">Phase 3</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">05</div>
+    <div>
+      <div class="portfolio-content-title">CEO Voice Style Guide</div>
+      <div class="portfolio-content-desc">A documented communication playbook — tone, structure, banned phrases, preferred formats. Used to calibrate every email.</div>
+      <div><span class="portfolio-tag">Email Drafting</span><span class="portfolio-tag">Phase 3</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">06</div>
+    <div>
+      <div class="portfolio-content-title">5 Executive Research Briefs</div>
+      <div class="portfolio-content-desc">1-page briefings on companies, competitors, and meeting partners — produced under timed conditions, graded for quality.</div>
+      <div><span class="portfolio-tag">Research</span><span class="portfolio-tag">Phase 4</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">07</div>
+    <div>
+      <div class="portfolio-content-title">Research SOP Document</div>
+      <div class="portfolio-content-desc">Your documented process for producing a brief — sources, structure, quality checks, timeline.</div>
+      <div><span class="portfolio-tag">Research</span><span class="portfolio-tag">Phase 4</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">08</div>
+    <div>
+      <div class="portfolio-content-title">EA Tools SOP Pack</div>
+      <div class="portfolio-content-desc">Step-by-step SOPs for 5 tools — how you set them up for a CEO, with screenshots and rationale for every decision.</div>
+      <div><span class="portfolio-tag">Tools Mastery</span><span class="portfolio-tag">Phase 5</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">09</div>
+    <div>
+      <div class="portfolio-content-title">ClickUp CEO Workspace</div>
+      <div class="portfolio-content-desc">A live-built ClickUp workspace documented with screenshots — boards, automations, SOPs, and folder logic for a real C-suite setup.</div>
+      <div><span class="portfolio-tag">Tools Mastery</span><span class="portfolio-tag">Phase 5</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-item">
+    <div class="portfolio-num">10</div>
+    <div>
+      <div class="portfolio-content-title">Final Graded Assessment Report</div>
+      <div class="portfolio-content-desc">Your 8-week score card — all KPI scores, week-by-week progression, CEO-level readiness verdict, and recommended next steps.</div>
+      <div><span class="portfolio-tag">All Skills</span><span class="portfolio-tag">Phase 6</span></div>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:8px;"><strong>Portfolio Standard:</strong> Each artifact must be good enough to show in a real EA job interview. If you wouldn't be proud to share it, it doesn't count toward your grade.</div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const tabMap = ['overview','scenario','curriculum','kpi','schedule','tools','portfolio'];
+    tabs[tabMap.indexOf(id)].classList.add('active');
+  }
+</script>
+
+</body>
+</html>
